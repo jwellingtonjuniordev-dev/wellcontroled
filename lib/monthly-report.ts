@@ -33,8 +33,9 @@ export function calculateMonthlyHistory(
   const byMonth = new Map(months.map((entry) => [entry.key, entry]));
   for (const transaction of transactions) {
     // Only strict ISO calendar dates participate in reporting.
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(transaction.date)) continue;
-    const summary = byMonth.get(transaction.date.slice(0, 7));
+    const reference = transaction.reference_month || transaction.date;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(reference)) continue;
+    const summary = byMonth.get(reference.slice(0, 7));
     if (!summary || !Number.isFinite(transaction.amount) || transaction.amount <= 0) continue;
     summary.count += 1;
     if (transaction.type === "income") summary.income += transaction.amount;
