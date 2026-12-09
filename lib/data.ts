@@ -1,4 +1,4 @@
-export type Transaction = { id: string; title: string; category: string; date: string; amount: number; type: "income" | "expense" };
+export type Transaction = { id: string; title: string; category: string; date: string; reference_month?: string | null; amount: number; type: "income" | "expense" };
 export const seedTransactions: Transaction[] = [
   {id:"1",title:"Salário",category:"Trabalho",date:"2026-11-01",amount:6230,type:"income"},
   {id:"2",title:"Supermercado",category:"Alimentação",date:"2026-11-02",amount:248.9,type:"expense"},
