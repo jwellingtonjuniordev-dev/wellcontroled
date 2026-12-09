@@ -4,8 +4,8 @@ import type { Transaction } from "@/lib/data";
 import { money } from "@/lib/data";
 import { calculateMonthlyHistory } from "@/lib/monthly-report";
 
-export function FinanceChart({ transactions }: { transactions: Transaction[] }) {
-  const months = useMemo(() => calculateMonthlyHistory(transactions).slice(-6), [transactions]);
+export function FinanceChart({ transactions, referenceMonth }: { transactions: Transaction[]; referenceMonth?: string }) {
+  const months = useMemo(() => calculateMonthlyHistory(transactions, referenceMonth ? new Date(referenceMonth + '-01T12:00:00') : new Date()).slice(-6), [transactions, referenceMonth]);
   const max = Math.max(1, ...months.flatMap(({ income, expenses, investments, savings }) => [income, expenses + investments + savings]));
   const x = (index: number) => 42 + index * 78;
   const y = (amount: number) => 190 - (amount / max) * 140;
