@@ -9,6 +9,7 @@ import { calculateMonthlyHistory, totalMonthlyHistory } from "@/lib/monthly-repo
 type Props = {
   transactions: Transaction[];
   compact?: boolean;
+  referenceMonth?: string;
   onOpenHistory?: () => void;
 };
 
@@ -19,8 +20,8 @@ const categories = [
   { key: "savings", label: "Poupança", color: "#06b6d4", icon: PiggyBank },
 ] as const;
 
-export function MonthlyReport({ transactions, compact = false, onOpenHistory }: Props) {
-  const months = useMemo(() => calculateMonthlyHistory(transactions), [transactions]);
+export function MonthlyReport({ transactions, compact = false, referenceMonth, onOpenHistory }: Props) {
+  const months = useMemo(() => calculateMonthlyHistory(transactions, referenceMonth ? new Date(referenceMonth + '-01T12:00:00') : new Date()), [transactions, referenceMonth]);
   const current = months[months.length - 1];
   const year = useMemo(() => totalMonthlyHistory(months), [months]);
   const max = Math.max(1, ...months.flatMap((m) => categories.map(({key}) => m[key])));
@@ -29,12 +30,12 @@ export function MonthlyReport({ transactions, compact = false, onOpenHistory }: 
     <section className="monthly-report panel" aria-labelledby={compact ? "monthly-title-compact" : "monthly-title"}>
       <div className="monthly-heading">
         <div>
-          <p className="eyebrow">{compact ? "ESTE MÊS" : "HISTÓRICO FINANCEIRO"}</p>
+          <p className="eyebrow">{compact ? "MÊS SELECIONADO" : "HISTÓRICO FINANCEIRO"}</p>
           <h2 id={compact ? "monthly-title-compact" : "monthly-title"}>
             {compact ? `Resumo de ${current.label}` : "Os últimos 12 meses"}
           </h2>
           <p className="monthly-subtitle">
-            {compact ? "Movimentos registados no mês atual." : "De mês a mês, com base nas transações registadas."}
+            {compact ? "Movimentos do período financeiro selecionado." : "De mês a mês, com base nas transações registadas."}
           </p>
         </div>
         {compact && onOpenHistory && (
